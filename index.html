@@ -344,13 +344,13 @@ function teamFlags(t){const ds=jaar().filter(d=>d.teamId===t.id);const f=[];
 const SB='https://cjqctrhhrcbxuslrxeoz.supabase.co/rest/v1',SBKEY='sb_publishable_x7aIxuPwyE2KoFu1QVVVWQ_OJjyKZWb';
 let CODE='';try{CODE=localStorage.getItem('duinpieper-code')||''}catch(e){}
 let pending=0;
-async function api(path,opt={}){const r=await fetch(SB+path,Object.assign({},opt,{headers:Object.assign({'apikey':SBKEY,'Content-Type':'application/json','x-schoolcode':CODE},opt.headers||{})}));if(!r.ok)throw new Error(r.status+' '+await r.text());const t=await r.text();return t?JSON.parse(t):null}
+async function rpc(fn,args){const r=await fetch(SB+'/rpc/'+fn,{method:'POST',headers:{'apikey':SBKEY,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_code:CODE},args||{}))});if(!r.ok)throw new Error(r.status+' '+await r.text());const t=await r.text();return t?JSON.parse(t):null}
 function fail(e){console.error(e);toast('Opslaan mislukt. Controleer je verbinding en probeer het opnieuw.')}
 const queue={};
 function put(col,o){o=cl(o);o.upd=Date.now();const a=S[col],i=a.findIndex(x=>x.id===o.id);if(i<0)a.push(o);else a[i]=o;render();
- const k=col+'/'+o.id,{id,...data}=o;pending++;queue[k]=(queue[k]||Promise.resolve()).then(()=>api('/docs?on_conflict=col,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({col,id,data})})).catch(fail).finally(()=>pending--)}
+ const k=col+'/'+o.id,{id,...data}=o;pending++;queue[k]=(queue[k]||Promise.resolve()).then(()=>rpc('dash_put',{p_col:col,p_id:id,p_data:data})).catch(fail).finally(()=>pending--)}
 function del(col,id){S[col]=S[col].filter(x=>x.id!==id);render();const k=col+'/'+id;pending++;
- queue[k]=(queue[k]||Promise.resolve()).then(()=>api('/docs?col=eq.'+encodeURIComponent(col)+'&id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{Prefer:'return=minimal'}})).catch(fail).finally(()=>pending--)}
+ queue[k]=(queue[k]||Promise.resolve()).then(()=>rpc('dash_del',{p_col:col,p_id:id})).catch(fail).finally(()=>pending--)}
 
 /* ---------- header & overzicht ---------- */
 function rHeader(){const c=cfg(),J=jaar(),k=cnt(J),good=k.behaald+k['op-koers'],att=k.risico+k.achter;
@@ -523,12 +523,12 @@ show(location.hash.slice(1)||'overzicht');render();
 
 /* ---------- verbinden ---------- */
 let lastSig='',started=false;
-async function load(){if(pending)return;try{const rows=await api('/docs?select=col,id,data');const sig=JSON.stringify(rows);
+async function load(){if(pending)return;try{const rows=await rpc('dash_load');const sig=JSON.stringify(rows);
  $('conn').className='conn';$('conn').textContent='Gedeeld dashboard · wijzigingen worden automatisch opgeslagen en zijn voor iedereen met de schoolcode zichtbaar';
  if(sig===lastSig||pending)return;lastSig=sig;const N={};COLS.forEach(c=>N[c]=[]);rows.forEach(r=>{if(N[r.col])N[r.col].push(Object.assign({},r.data,{id:r.id}))});COLS.forEach(c=>S[c]=N[c]);render()}
  catch(e){$('conn').className='conn warn';$('conn').textContent='De gegevens zijn nu niet bereikbaar. Controleer je internetverbinding; het dashboard probeert het automatisch opnieuw.'}}
 async function start(){$('gate').hidden=true;if(started)return;started=true;await load();setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
-async function tryCode(c){CODE=String(c||'').trim();if(!CODE)return false;try{return(await api('/rpc/check_code',{method:'POST',body:'{}'}))===true}catch(e){return false}}
+async function tryCode(c){CODE=String(c||'').trim();if(!CODE)return false;try{return(await rpc('dash_check'))===true}catch(e){return false}}
 $('gateForm').onsubmit=async e=>{e.preventDefault();$('gateMsg').textContent='Controleren…';if(await tryCode($('gateCode').value)){try{localStorage.setItem('duinpieper-code',CODE)}catch(_){}$('gateMsg').textContent='';start()}else $('gateMsg').textContent='Deze code klopt niet. Vraag de code na bij de directie.'};
 $('logout').onclick=()=>{try{localStorage.removeItem('duinpieper-code')}catch(e){}location.reload()};
 (async()=>{if(await tryCode(CODE))start();else{$('conn').textContent='';$('gate').hidden=false;$('gateCode').focus()}})();
