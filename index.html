@@ -54,7 +54,7 @@ button.tile:hover{border-color:var(--blue)}
 .chip.g{background:var(--green2);color:#3f6d0d}
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .filters input[type=search]{flex:1;min-width:200px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:#fff;flex:none;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;flex:none;flex-wrap:wrap;max-width:100%}
 .seg button{border:0;background:none;padding:8px 14px;min-height:40px;font-size:15px}.seg button.on{background:var(--blue);color:#fff}
 .hs{margin-top:22px}.hs:first-child{margin-top:0}
 .hs .hh{display:grid;grid-template-columns:minmax(0,1fr) 220px auto;gap:14px;align-items:center;margin-bottom:8px}
@@ -73,6 +73,11 @@ button.tile:hover{border-color:var(--blue)}
 .team .ln .st{flex:none}
 .spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.spec div{background:var(--bg);border-radius:10px;padding:10px 12px}.spec b{display:block;font-weight:600}.spec span{font-size:14px;color:var(--muted)}
 .add{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) 170px auto;gap:8px;align-items:center}
+.add2{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr) 160px 150px auto;gap:8px;align-items:center}
+.u{display:inline-flex;font-size:13px;font-weight:600;border-radius:99px;padding:3px 11px;white-space:nowrap}.u.hoog{background:var(--achter);color:#fff}.u.normaal{background:var(--blue2);color:var(--blue)}.u.laag{background:#eef1f3;color:var(--muted)}
+.trow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px 10px 6px;border-top:1px solid var(--line);background:#fff}.trow:first-child{border-top:0}.trow:hover{background:#f8fbfc}
+.trow input{width:22px;height:22px;margin:0 auto;accent-color:var(--green)}.trow .clk{cursor:pointer}.trow .t{font-weight:500}.trow .m{font-size:14px;color:var(--muted)}.trow.done .t{text-decoration:line-through;color:var(--muted)}.trow.hoog{box-shadow:inset 4px 0 0 var(--achter)}
+.trow .r{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.dl{font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted)}.dl.laat{color:var(--achter)}.dl.snel{color:#b07d00}
 .todo{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;padding:8px 6px;border-top:1px solid var(--line)}
 .todo input[type=checkbox]{width:22px;height:22px;margin:0 auto;accent-color:var(--green)}
 .todo .t{font-weight:500}.todo .m{font-size:14px;color:var(--muted)}.todo.done .t{text-decoration:line-through;color:var(--muted)}
@@ -97,7 +102,7 @@ dialog::backdrop{background:#0b2a3acc}
 .conn{font-size:13px;color:var(--muted);margin:0 0 12px}.conn.warn{color:var(--achter)}
 #gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:60;padding:16px}#gate[hidden]{display:none}
 #gate form{max-width:420px;width:100%;display:grid;gap:12px;text-align:left}#gate img{height:52px;width:auto;justify-self:start}
-@media(max-width:800px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add input:first-child{grid-column:1/-1}.hs .hh{grid-template-columns:minmax(0,1fr) auto}.hs .bar{grid-column:1/-1;order:3}}
+@media(max-width:800px){.add2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add2 input:first-child{grid-column:1/-1}.trow{grid-template-columns:40px minmax(0,1fr)}.trow .r{grid-column:2;justify-content:flex-start}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add input:first-child{grid-column:1/-1}.hs .hh{grid-template-columns:minmax(0,1fr) auto}.hs .bar{grid-column:1/-1;order:3}}
 @media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.top .t{display:none}.top img{height:38px}.it{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -132,9 +137,11 @@ dialog::backdrop{background:#0b2a3acc}
 </section>
 
 <section class="view" id="v-todo">
- <div class="filters"><div class="seg" id="lSeg"></div><label class="sub" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="showDone"> Afgeronde tonen</label></div>
- <form class="card" id="addTodo" style="margin-bottom:14px"><div class="add"><input id="tdT" placeholder="Nieuwe taak" required><input id="tdW" placeholder="Voor wie" list="people"><input id="tdD" type="date" aria-label="Deadline"><button class="btn pri">Toevoegen</button></div></form>
- <div class="card" id="todoList"></div>
+ <div class="filters" style="margin-bottom:14px"><div class="seg" id="lSeg"></div></div>
+ <div class="tiles" id="tdTiles"></div>
+ <form class="card" id="addTodo" style="margin-bottom:16px"><div class="add2"><input id="tdT" placeholder="Nieuwe taak" required><input id="tdW" placeholder="Voor wie" list="people"><input id="tdD" type="date" aria-label="Deadline"><select id="tdU" aria-label="Urgentie"><option value="hoog">Urgent</option><option value="normaal" selected>Normaal</option><option value="laag">Kan wachten</option></select><button class="btn pri">Toevoegen</button></div></form>
+ <div class="filters"><input type="search" id="tq" placeholder="Zoek een taak"><div class="seg" id="tfSeg"><button data-tf="" class="on">Alles open</button><button data-tf="urgent">Urgent</button><button data-tf="laat">Te laat</button><button data-tf="klaar">Afgerond</button></div></div>
+ <div id="todoList"></div>
 </section>
 
 <section class="view" id="v-kladblok">
@@ -177,10 +184,12 @@ dialog::backdrop{background:#0b2a3acc}
 <dialog id="dTodo"><form id="fTodo">
  <div class="dh"><h2>Taak</h2><button class="x" type="button" data-close aria-label="Sluiten">×</button></div>
  <div class="db">
-  <div class="f"><label for="oT">Wat</label><input id="oT" required></div>
-  <div class="two"><div class="f"><label for="oW">Voor wie</label><input id="oW" list="people"></div><div class="f"><label for="oD">Deadline</label><input type="date" id="oD"></div></div>
-  <div class="two"><div class="f"><label for="oLi">Lijst</label><select id="oLi"></select></div><div class="f" style="justify-content:flex-end"><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="oS"> Belangrijk</label></div></div>
-  <div class="f"><label for="oN">Notitie</label><textarea id="oN"></textarea></div>
+  <div class="f"><label for="oT">Wat moet er gebeuren?</label><input id="oT" required></div>
+  <div class="f"><span class="l">Urgentie</span><div class="stpick" id="oU"></div></div>
+  <div class="two"><div class="f"><label for="oD">Deadline</label><input type="date" id="oD"></div><div class="f"><label for="oW">Voor wie</label><input id="oW" list="people"></div></div>
+  <div class="two"><div class="f"><label for="oLi">Lijst</label><select id="oLi"></select></div><div class="f"><label for="oLk">Hoort bij activiteit</label><select id="oLk"></select></div></div>
+  <div class="f"><label for="oN">Notitie</label><textarea id="oN" placeholder="Extra informatie, afspraken"></textarea></div>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="oK" style="width:22px;height:22px;accent-color:var(--green)"> Afgerond</label>
  </div>
  <div class="df"><button class="btn del" type="button" id="oDel">Verwijderen</button><div class="row"><button class="btn" type="button" data-close>Annuleren</button><button class="btn pri">Opslaan</button></div></div>
 </form></dialog>
@@ -269,18 +278,26 @@ $('specEdit').onclick=()=>{$('specTxt').value=((byId('cfg','specialisten')||{}).
 $('specSave').onclick=()=>{const lijst=$('specTxt').value.split('\n').map(l=>{const i=l.indexOf(':');return i<0?{rol:l.trim(),namen:''}:{rol:l.slice(0,i).trim(),namen:l.slice(i+1).trim()}}).filter(x=>x.rol);put('cfg',{id:'specialisten',lijst});$('dSpec').close();toast('Opgeslagen')};
 
 /* ---------- to-do's ---------- */
+const UL={hoog:'Urgent',normaal:'Normaal',laag:'Kan wachten'};let tf='';
+const urg=t=>t.urgentie||(t.ster?'hoog':'normaal');
+function dlTxt(t){if(!t.deadline)return'';const n=days(t.deadline);if(t.klaar)return'<span class="dl">'+fd(t.deadline)+'</span>';
+ return'<span class="dl'+(n<0?' laat':n<=7?' snel':'')+'">'+(n<0?'te laat · '+fd(t.deadline):n===0?'vandaag':n===1?'morgen':n<=7?'over '+n+' dagen':fd(t.deadline))+'</span>'}
 function rTodo(){const Ls=LISTS();if(!Ls.some(x=>x[0]===lst))lst='';
  $('lSeg').innerHTML=Ls.map(([k,n])=>'<button data-l="'+esc(k)+'"'+(k===lst?' class="on"':'')+'>'+esc(n)+' ('+S.todos.filter(t=>(t.lijst||'')===k&&!t.klaar).length+')</button>').join('');
  const people=[...new Set([...CVB(),...PERS(),...S.todos.map(t=>t.wie),...jaar().map(d=>d.eigenaar)].filter(Boolean))].sort();
  $('people').innerHTML=people.map(p=>'<option value="'+esc(p)+'">').join('');
- $('tdW').placeholder=lst==='CVB'?'Voor wie (bijv. '+CVB()[0]+')':'Voor wie';
- const L=S.todos.filter(t=>(t.lijst||'')===lst),sd=$('showDone').checked;
- const row=t=>'<div class="todo'+(t.klaar?' done':'')+'"><input type="checkbox" data-check="'+esc(t.id)+'"'+(t.klaar?' checked':'')+' aria-label="Afgerond"><div class="clk" data-todo="'+esc(t.id)+'"><div class="t">'+esc(t.titel)+'</div><div class="m">'+[t.wie&&t.wie!==lst&&'<span class="chip">'+esc(t.wie)+'</span>',t.deadline&&'<span'+(!t.klaar&&t.deadline<TODAY?' class="late"':'')+'>'+fd(t.deadline)+'</span>',t.notitie&&'notitie'].filter(Boolean).join(' · ')+'</div></div><button class="star'+(t.ster?' on':'')+'" data-star="'+esc(t.id)+'" aria-label="Belangrijk">'+(t.ster?'★':'☆')+'</button></div>';
- const ord=(a,b)=>String(a.deadline||'9').localeCompare(String(b.deadline||'9'))||String(a.titel).localeCompare(b.titel);
- const G=[['Te laat',t=>!t.klaar&&t.deadline&&t.deadline<TODAY],['Belangrijk',t=>!t.klaar&&t.ster&&!(t.deadline&&t.deadline<TODAY)],['Open',t=>!t.klaar&&!t.ster&&!(t.deadline&&t.deadline<TODAY)],['Afgerond',t=>sd&&t.klaar]];
- $('todoList').innerHTML=G.map(([n,fn])=>{const r=L.filter(fn).sort(ord);return r.length?'<div class="tg"><h3>'+n+' · '+r.length+'</h3>'+r.map(row).join('')+'</div>':''}).join('')||'<div class="empty" style="border:0">'+(L.length?'Alles is afgerond.':'Nog geen taken op deze lijst.')+'</div>'}
-$('addTodo').onsubmit=e=>{e.preventDefault();const t={id:uid(),titel:$('tdT').value.trim(),wie:$('tdW').value.trim(),deadline:$('tdD').value,lijst:lst,klaar:false,ster:false,created:TODAY};if(!t.titel)return;put('todos',t);['tdT','tdW','tdD'].forEach(i=>$(i).value='');$('tdT').focus();toast('Taak toegevoegd')};
-$('showDone').onchange=rTodo;
+ const A=S.todos.filter(t=>(t.lijst||'')===lst),O=A.filter(t=>!t.klaar),late=O.filter(t=>t.deadline&&t.deadline<TODAY),wk=O.filter(t=>t.deadline&&days(t.deadline)>=0&&days(t.deadline)<=7),hi=O.filter(t=>urg(t)==='hoog');
+ $('tdTiles').innerHTML='<button class="tile" data-tf=""><b>'+O.length+'</b><span>open taken</span></button><button class="tile'+(hi.length?' alert':'')+'" data-tf="urgent"><b>'+hi.length+'</b><span>urgent</span></button><button class="tile'+(late.length?' alert':'')+'" data-tf="laat"><b>'+late.length+'</b><span>over de deadline</span></button><div class="tile"><b>'+wk.length+'</b><span>deadline deze week</span></div>';
+ document.querySelectorAll('#tfSeg button').forEach(b=>b.classList.toggle('on',b.dataset.tf===tf));
+ const q=$('tq').value.toLowerCase(),ur={hoog:0,normaal:1,laag:2};
+ let L=tf==='klaar'?A.filter(t=>t.klaar):O.filter(t=>tf==='urgent'?urg(t)==='hoog':tf==='laat'?(t.deadline&&t.deadline<TODAY):true);
+ if(q)L=L.filter(t=>(t.titel+' '+(t.wie||'')+' '+(t.notitie||'')).toLowerCase().includes(q));
+ const srt=(a,b)=>ur[urg(a)]-ur[urg(b)]||String(a.deadline||'9').localeCompare(String(b.deadline||'9'))||String(a.titel).localeCompare(b.titel);
+ const row=t=>{const d=byId('doelen',t.linkId),u=urg(t);return'<div class="trow'+(t.klaar?' done':'')+(u==='hoog'&&!t.klaar?' hoog':'')+'"><input type="checkbox" data-check="'+esc(t.id)+'"'+(t.klaar?' checked':'')+' aria-label="Afgerond"><div class="clk" data-todo="'+esc(t.id)+'"><div class="t">'+esc(t.titel)+'</div><div class="m">'+[t.wie&&t.wie!==lst&&esc(t.wie),d&&'<span class="chip g">'+esc(d.titel.length>50?d.titel.slice(0,48)+'…':d.titel)+'</span>',t.notitie&&'notitie'].filter(Boolean).join(' · ')+'</div></div><div class="r clk" data-todo="'+esc(t.id)+'">'+dlTxt(t)+'<span class="u '+u+'">'+UL[u]+'</span></div></div>'};
+ const G=tf==='klaar'?[['Afgerond',L.sort((a,b)=>String(b.klaarOp||'').localeCompare(a.klaarOp||''))]]:[['Te laat',L.filter(t=>t.deadline&&t.deadline<TODAY)],['Deze week',L.filter(t=>t.deadline&&days(t.deadline)>=0&&days(t.deadline)<=7)],['Later',L.filter(t=>t.deadline&&days(t.deadline)>7)],['Zonder deadline',L.filter(t=>!t.deadline)]];
+ $('todoList').innerHTML=G.filter(g=>g[1].length).map(([n,r])=>'<div class="hs"><div class="hh" style="grid-template-columns:minmax(0,1fr) auto"><h2>'+n+'</h2><span class="n">'+r.length+(r.length===1?' taak':' taken')+'</span></div><div class="list">'+r.sort(tf==='klaar'?()=>0:srt).map(row).join('')+'</div></div>').join('')||'<div class="empty">'+(A.length?'Geen taken met dit filter.':'Nog geen taken op deze lijst.')+'</div>'}
+$('addTodo').onsubmit=e=>{e.preventDefault();const t={id:uid(),titel:$('tdT').value.trim(),wie:$('tdW').value.trim(),deadline:$('tdD').value,urgentie:$('tdU').value,lijst:lst,klaar:false,created:TODAY};if(!t.titel)return;put('todos',t);['tdT','tdW','tdD'].forEach(i=>$(i).value='');$('tdU').value='normaal';$('tdT').focus();toast('Taak toegevoegd')};
+$('tq').addEventListener('input',rTodo);
 
 /* ---------- kladblok ---------- */
 function rKlad(){const v=$('kbDoor').value,opt=[...PERS(),...CVB(),'Directie'];$('kbDoor').innerHTML=opt.map(p=>'<option>'+esc(p)+'</option>').join('');$('kbDoor').value=v||(opt.includes(me)?me:opt[0]);if($('kbDoor').selectedIndex<0)$('kbDoor').selectedIndex=0;
@@ -314,10 +331,13 @@ function openTeam(id){const t=id?byId('teams',id):{status:'goed'};if(!t)return;c
  $('tDel').style.visibility=id?'visible':'hidden';armDel($('tDel'),()=>{del('teams',t.id);$('dTeam').close();toast('Verwijderd')});$('dTeam').showModal()}
 $('fTeam').onsubmit=e=>{e.preventDefault();const n=cl(cur);n.id=n.id||uid();Object.assign(n,{naam:$('tN').value.trim(),groep:$('tG').value.trim(),leden:$('tL').value.trim(),voorzitter:$('tV').value.trim(),laatste:$('tO').value});
  const nt=$('tNt').value.trim();if(nt)n.log=[...(n.log||[]),{d:TODAY,by:me||'',t:nt}];put('teams',n);$('dTeam').close();toast('Opgeslagen')};
-function openTodo(id){const t=byId('todos',id);if(!t)return;cur=t;$('oT').value=t.titel||'';$('oW').value=t.wie||'';$('oD').value=t.deadline||'';$('oS').checked=!!t.ster;$('oN').value=t.notitie||'';
+let oUrg='normaal';
+function pickUrg(u){oUrg=u;const c={hoog:['var(--achter)','#fff'],normaal:['var(--blue)','#fff'],laag:['#98a6ae','#fff']};$('oU').innerHTML=['hoog','normaal','laag'].map(k=>'<button type="button" data-pu="'+k+'" class="'+(k===u?'on':'')+'"'+(k===u?' style="background:'+c[k][0]+';color:'+c[k][1]+'"':'')+'>'+UL[k]+'</button>').join('')}
+function openTodo(id){const t=byId('todos',id);if(!t)return;cur=t;$('oT').value=t.titel||'';pickUrg(urg(t));$('oW').value=t.wie||'';$('oD').value=t.deadline||'';$('oN').value=t.notitie||'';$('oK').checked=!!t.klaar;
  $('oLi').innerHTML=LISTS().map(([k,n])=>'<option value="'+esc(k)+'">'+esc(n)+'</option>').join('');$('oLi').value=t.lijst||'';
+ $('oLk').innerHTML='<option value="">Geen</option>'+jaar().map(d=>'<option value="'+esc(d.id)+'"'+(d.id===t.linkId?' selected':'')+'>'+esc(d.titel)+'</option>').join('');
  armDel($('oDel'),()=>{del('todos',t.id);$('dTodo').close();toast('Verwijderd')});$('dTodo').showModal()}
-$('fTodo').onsubmit=e=>{e.preventDefault();const n=cl(cur);Object.assign(n,{titel:$('oT').value.trim(),wie:$('oW').value.trim(),deadline:$('oD').value,lijst:$('oLi').value,ster:$('oS').checked,notitie:$('oN').value.trim()});put('todos',n);$('dTodo').close();toast('Opgeslagen')};
+$('fTodo').onsubmit=e=>{e.preventDefault();const n=cl(cur);const k=$('oK').checked;Object.assign(n,{titel:$('oT').value.trim(),urgentie:oUrg,ster:oUrg==='hoog',wie:$('oW').value.trim(),deadline:$('oD').value,lijst:$('oLi').value,linkId:$('oLk').value,notitie:$('oN').value.trim(),klaar:k,klaarOp:k?(cur.klaarOp||TODAY):''});put('todos',n);$('dTodo').close();toast('Opgeslagen')};
 $('setBtn').onclick=()=>{$('cP').value=PERS().join(', ');$('cC').value=CVB().join(', ');$('cJ').value=cfg().schooljaar||'';$('dSet').showModal()};
 $('cSave').onclick=()=>{const c=cl(cfg());c.id='main';const sp=v=>v.split(',').map(x=>x.trim()).filter(Boolean);c.personen=sp($('cP').value);c.cvb=sp($('cC').value);c.schooljaar=$('cJ').value.trim();put('cfg',c);$('dSet').close();toast('Opgeslagen')};
 $('xCopy').onclick=async()=>{const o={};COLS.forEach(c=>o[c]=S[c]);try{await navigator.clipboard.writeText(JSON.stringify(o));toast('Back-up gekopieerd')}catch(e){toast('Kopiëren lukt niet in deze browser')}};
@@ -331,9 +351,11 @@ function show(v){if(!$('v-'+v))v='jaarplan';document.querySelectorAll('.tab').fo
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('click',e=>{const T=e.target;
  const cz=T.closest('[data-close]');if(cz){cz.closest('dialog').close();return}
+ const pu=T.closest('[data-pu]');if(pu){pickUrg(pu.dataset.pu);return}
  const ps=T.closest('[data-ps]');if(ps){pickStatus(ps.dataset.ps);return}
  if(T.closest('dialog'))return;
  const tab=T.closest('.tab');if(tab){show(tab.dataset.v);return}
+ const tfb=T.closest('[data-tf]');if(tfb){tf=tfb.dataset.tf;rTodo();return}
  const ff=T.closest('[data-f]');if(ff){fil=ff.dataset.f;if(T.closest('.tile'))$('q').value='';rJaar();return}
  const go=T.closest('[data-go]');if(go){if(go.dataset.l!=null){lst=go.dataset.l;rTodo()}show(go.dataset.go);return}
  const ls=T.closest('[data-l]');if(ls){lst=ls.dataset.l;try{localStorage.setItem('dp-lijst',lst)}catch(_){}rTodo();return}
