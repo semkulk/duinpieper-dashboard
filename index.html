@@ -96,7 +96,7 @@ button.tile:hover{border-color:var(--blue)}
 .c-geel{background:#fff3b0}.c-groen{background:#dcefc4}.c-blauw{background:#d3e8f3}.c-roze{background:#f9d9e0}
 .ideaAdd{display:grid;gap:8px;margin-top:8px}.ideaAdd textarea{min-height:64px}
 .kl{display:flex;gap:6px}.kl button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.kl button.on{box-shadow:0 0 0 2px var(--ink)}
-.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .nw{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}.nw a{color:var(--blue);font-weight:600;text-decoration:none}.nw a:hover{text-decoration:underline}.nw .m{font-size:13px;color:var(--muted)}.nw p{margin:0;font-size:14px}
 .cat{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:500;background:#f1ecfa;color:#5a3f8c;white-space:nowrap}
 .g2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
@@ -392,8 +392,8 @@ function rStart(){const h=new Date().getHours();$('hi').textContent=(h<12?'Goede
  $('idK').innerHTML=KL.map(k=>'<button type="button" class="c-'+k+(k===idK?' on':'')+'" data-k="'+k+'" aria-label="Kleur '+k+'"></button>').join('');
  $('wall').innerHTML=S.ideeen.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).map(i=>'<div class="note2 c-'+esc(KL.includes(i.kleur)?i.kleur:'geel')+'"><div>'+esc(i.tekst)+'</div><div class="by">'+(i.door?esc(i.door)+' · ':'')+fd(i.datum)+'</div><div class="acts"><button data-i2t="'+esc(i.id)+'">Maak taak</button><button data-idel="'+esc(i.id)+'">Weghalen</button></div></div>').join('')||'<p class="sub" style="margin:0">Nog geen ideeën. Hang het eerste op!</p>';
  const N=S.nieuws.slice().sort((a,b)=>(a.volgorde||99)-(b.volgorde||99));const nc=byId('cfg','nieuws');
- $('nwSub').textContent='Actuele berichten uit het onderwijs in Nederland'+(nc&&nc.bijgewerkt?', bijgewerkt op '+fd(nc.bijgewerkt):'')+'. Samengevat door Claude; lees het origineel via de link.';
- $('news').innerHTML=N.map(n=>'<div class="nw"><div class="m">'+esc(n.bron||'')+(n.datum?' · '+fd(n.datum):'')+'</div>'+(String(n.url||'').startsWith('https://')?'<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.titel)+'</a>':'<b>'+esc(n.titel)+'</b>')+'<p>'+esc(n.samenvatting||'')+'</p></div>').join('')||'<p class="sub" style="margin:0">Nog geen nieuws.</p>'}
+ $('nwSub').textContent='Actuele berichten uit het onderwijs in Nederland'+(nc&&nc.bijgewerkt?', bijgewerkt op '+fd(nc.bijgewerkt):'')+'.';
+ $('news').innerHTML=N.map(n=>'<div class="nw"><div class="m">'+esc(n.bron||'')+(n.datum?' · '+fd(n.datum):'')+'</div>'+(String(n.url||'').startsWith('https://')?'<a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.titel)+'</a>':'<b>'+esc(n.titel)+'</b>')+'</div>').join('')||'<p class="sub" style="margin:0">Nog geen nieuws.</p>'}
 $('ideaForm').onsubmit=e=>{e.preventDefault();const tx=$('idT').value.trim();if(!tx)return;put('ideeen',{id:uid(),tekst:tx,door:$('idD').value.trim(),kleur:idK,datum:TODAY,ts:Date.now()});$('idT').value='';toast('Idee opgehangen')};
 
 function render(){rStart();rJaar();rTeams();rTodo();rKlad();
