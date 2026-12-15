@@ -37,7 +37,7 @@ main{padding:22px 0 80px}
 .sub{color:var(--muted);font-size:15px;margin:0 0 12px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .btn{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:99px;padding:8px 18px;min-height:42px;font-weight:500}
-.btn:hover{background:var(--blue2)}.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#004f78}
+.btn{white-space:nowrap}.btn:hover{background:var(--blue2)}.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#004f78}
 .btn.sm{min-height:34px;padding:4px 12px;font-size:14px}.btn.del{color:var(--achter);border-color:var(--achter)}
 input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--green);outline-offset:1px}
@@ -102,6 +102,11 @@ button.tile:hover{border-color:var(--blue)}
 .kl{display:flex;gap:6px}.kl button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.kl button.on{box-shadow:0 0 0 2px var(--ink)}
 .news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .nw{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}.nw a{color:var(--blue);font-weight:600;text-decoration:none}.nw a:hover{text-decoration:underline}.nw .m{font-size:13px;color:var(--muted)}.nw p{margin:0;font-size:14px}
+.sdst{font-size:13px;font-weight:600;border-radius:99px;padding:3px 11px;white-space:nowrap}.sdst.p{background:var(--blue2);color:var(--blue)}.sdst.u{background:#fdf0c8;color:#6e4c00}.sdst.g{background:var(--green2);color:#3f6d0d}
+.gd{background:var(--green2);border-radius:12px;padding:12px 14px;cursor:pointer;margin-bottom:10px;display:grid;gap:4px}.gd:hover{outline:2px solid var(--green)}.gd .m{font-size:13px;color:#3f6d0d;font-weight:600}.gd .t{font-weight:500}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pd{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}.pd:hover{border-color:var(--blue)}.pd b{color:var(--blue)}.pd .t{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pd .m{font-size:12px;color:var(--muted)}
+.dst{align-self:flex-start;justify-self:start;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px}.dst.bezig{background:var(--blue2);color:var(--blue)}.dst.behaald{background:var(--green);color:#fff}.dst.bijgesteld{background:#fdf0c8;color:#6e4c00}
 .cat{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:500;background:#f1ecfa;color:#5a3f8c;white-space:nowrap}
 .g2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
 .note{background:var(--green2);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:14px}
@@ -123,7 +128,7 @@ dialog::backdrop{background:#0b2a3acc}
 #gate form{max-width:420px;width:100%;display:grid;gap:12px;text-align:left}#gate img{height:52px;width:auto;justify-self:start}
 @media(max-width:800px){.g2s{grid-template-columns:minmax(0,1fr)}.add2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add2 input:first-child{grid-column:1/-1}.trow{grid-template-columns:40px minmax(0,1fr)}.trow .r{grid-column:2;justify-content:flex-start}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add input:first-child{grid-column:1/-1}.hs .hh{grid-template-columns:minmax(0,1fr) auto}.hs .bar{grid-column:1/-1;order:3}}
 @media(max-width:600px){.tree{aspect-ratio:1/1.25}.leaf{width:68px;min-height:34px;font-size:10px;line-height:1.25;padding:5px}.leaf span{-webkit-line-clamp:2}}
-@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}.top .t{display:none}.top img{height:38px}.it{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.df{flex-wrap:wrap}.df>.row{margin-left:auto}.two{grid-template-columns:minmax(0,1fr)}.top .t{display:none}.top img{height:38px}.it{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -150,6 +155,10 @@ dialog::backdrop{background:#0b2a3acc}
  <div class="g2s">
   <div class="card"><h2 class="ct">Nu belangrijk</h2><p class="sub">Urgente taken en taken over de deadline van de directie en de CVB, en wat in het jaarplan aandacht vraagt.</p><div id="stUrg"></div></div>
   <div class="card"><h2 class="ct">Deze week</h2><p class="sub">Deadlines in de komende zeven dagen.</p><div id="stWeek"></div></div>
+ </div>
+ <div class="g2s" style="margin-top:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)">
+  <div class="card"><div class="row"><h2 class="ct" style="flex:1">Studiedagen</h2><button class="btn sm" id="addSd">+ Studiedag</button></div><p class="sub">Leg per studiedag de uitwerking en actiepunten vast, en hoe we het borgen in ons toekomstplan.</p><div id="sdList"></div></div>
+  <div class="card"><div class="row"><h2 class="ct" style="flex:1">Leerdoelen</h2><div class="seg" id="perSeg"></div></div><p class="sub" id="perName" style="margin:4px 0 10px"></p><div id="ldGroep"></div><div class="pgrid" id="ldGrid"></div><p class="sub" style="margin:10px 0 0;font-size:13px">Iedereen een eigen leerdoel per periode, om samen met directie en CVB op te reflecteren.</p></div>
  </div>
  <div class="card" style="margin-top:16px"><div class="row"><h2 class="ct" style="flex:1">Ideeënboom</h2><span class="sub" style="margin:0">Hang een idee of wens in de boom. Klik op een kaartje om het te lezen.</span></div>
   <form id="ideaForm" class="ideaAdd"><textarea id="idT" placeholder="Schrijf een idee of wens…" required></textarea><div class="row"><input id="idD" placeholder="Van wie (optioneel)" list="people" style="flex:1;min-width:140px"><div class="kl" id="idK"></div><button class="btn pri">Ophangen</button></div></form>
@@ -236,6 +245,27 @@ dialog::backdrop{background:#0b2a3acc}
  <div class="df"><button class="btn del" type="button" id="oDel">Verwijderen</button><div class="row"><button class="btn" type="button" data-close>Annuleren</button><button class="btn pri">Opslaan</button></div></div>
 </form></dialog>
 
+<dialog id="dSd"><form id="fSd">
+ <div class="dh"><h2 id="dSdT">Studiedag</h2><button class="x" type="button" data-close aria-label="Sluiten">×</button></div>
+ <div class="db">
+  <div class="two"><div class="f"><label for="sdD">Datum</label><input type="date" id="sdD"></div><div class="f"><label for="sdT">Thema</label><input id="sdT" placeholder="Bijv. GMD5, leren leren"></div></div>
+  <div class="f"><label for="sdU">Uitwerking en afspraken</label><textarea id="sdU" style="min-height:110px" placeholder="Wat hebben we gedaan, wat is er afgesproken?"></textarea></div>
+  <div class="f"><label for="sdA">Actiepunten (één per regel)</label><textarea id="sdA" style="min-height:90px" placeholder="Wie doet wat, en wanneer?"></textarea><div><button type="button" class="btn sm" id="sdToTodo">Zet actiepunten op de directielijst</button></div></div>
+  <div class="f"><label for="sdB">Borging in ons toekomstplan</label><textarea id="sdB" placeholder="Hoe en waar leggen we dit vast? Bijv. jaarplan 2027-2028, kwaliteitskaart, basisteamoverleg"></textarea></div>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="sdG" style="width:22px;height:22px;accent-color:var(--green)"> Geborgd</label>
+ </div>
+ <div class="df"><button class="btn del" type="button" id="sdDel">Verwijderen</button><div class="row"><button class="btn" type="button" data-close>Annuleren</button><button class="btn pri">Opslaan</button></div></div>
+</form></dialog>
+<dialog id="dLd"><form id="fLd">
+ <div class="dh"><h2 id="dLdT">Leerdoel</h2><button class="x" type="button" data-close aria-label="Sluiten">×</button></div>
+ <div class="db">
+  <div class="f"><label for="ldDoel">Leerdoel</label><textarea id="ldDoel" style="min-height:70px" placeholder="Wat wil ik (of willen we) deze periode leren of ontwikkelen?"></textarea><div><button type="button" class="lnk" id="ldPrev" style="font-size:14px">Neem het doel van de vorige periode over</button></div></div>
+  <div class="f"><label for="ldAanpak">Aanpak</label><textarea id="ldAanpak" placeholder="Hoe pak ik het aan? Wat heb ik nodig?"></textarea></div>
+  <div class="f"><label for="ldRefl">Reflectie (met directie en CVB)</label><textarea id="ldRefl" style="min-height:90px" placeholder="Wat ging goed, wat heb ik geleerd, wat is de volgende stap?"></textarea></div>
+  <div class="f"><span class="l">Status</span><div class="stpick" id="ldS"></div></div>
+ </div>
+ <div class="df"><span></span><div class="row"><button class="btn" type="button" data-close>Annuleren</button><button class="btn pri">Opslaan</button></div></div>
+</form></dialog>
 <dialog id="dIdea" style="width:min(560px,calc(100vw - 20px))"><div class="dh"><h2>Idee</h2><button class="x" data-close aria-label="Sluiten">×</button></div>
  <div class="db"><div class="bigidea" id="iBig"></div></div>
  <div class="df"><button class="btn del" type="button" id="iDel">Weghalen</button><div class="row"><button class="btn" type="button" data-close>Sluiten</button><button class="btn pri" type="button" id="iTask">Maak taak</button></div></div></dialog>
@@ -258,8 +288,8 @@ const ST={gepland:'Gepland','op-koers':'Op koers',risico:'Risico',achter:'Achter
 const ORD=['behaald','op-koers','risico','achter','gepland'];
 const COL={gepland:'var(--gepland)','op-koers':'var(--op-koers)',risico:'var(--risico)',achter:'var(--achter)',behaald:'var(--behaald)'};
 const DOMS=['Koers','Organisatie','Onderwijs','Medewerkers','Kwaliteit','Middelen'];
-const COLS=['doelen','teams','todos','notities','cfg','ideeen','nieuws'];
-const S={doelen:[],teams:[],todos:[],notities:[],cfg:[],ideeen:[],nieuws:[]};
+const COLS=['doelen','teams','todos','notities','cfg','ideeen','nieuws','studiedagen','leerdoelen'];
+const S={doelen:[],teams:[],todos:[],notities:[],cfg:[],ideeen:[],nieuws:[],studiedagen:[],leerdoelen:[]};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -418,13 +448,52 @@ function openIdea(id){const i=byId('ideeen',id);if(!i)return;curIdea=i;$('iBig')
 $('iTask').onclick=()=>{const i=curIdea;if(!i)return;const t={id:uid(),titel:i.tekst.length>120?i.tekst.slice(0,117)+'…':i.tekst,notitie:'Uit de ideeënboom'+(i.door?' ('+i.door+')':''),lijst:'',urgentie:'laag',klaar:false,created:TODAY};put('todos',t);$('dIdea').close();toast('Taak gemaakt op de directielijst');openTodo(t.id)};
 $('ideaForm').onsubmit=e=>{e.preventDefault();const tx=$('idT').value.trim();if(!tx)return;put('ideeen',{id:uid(),tekst:tx,door:$('idD').value.trim(),kleur:idK,datum:TODAY,ts:Date.now()});$('idT').value='';toast('Idee opgehangen')};
 
-function render(){rStart();rJaar();rTeams();rTodo();rKlad();
+/* ---------- studiedagen & leerdoelen ---------- */
+const PERIODES={P1:'Periode 1 · aug–okt',P2:'Periode 2 · nov–jan',P3:'Periode 3 · feb–apr',P4:'Periode 4 · mei–jul'};
+const curPer=(()=>{const m=new Date().getMonth();return m>=7&&m<=9?'P1':(m>=10||m===0)?'P2':m<=3?'P3':'P4'})();
+let per=curPer;
+const DST={bezig:'Bezig',behaald:'Behaald',bijgesteld:'Bijgesteld'};
+const sdStatus=d=>d.geborgd?['Geborgd','g']:d.datum&&d.datum>TODAY?['Gepland','p']:['Uitwerken','u'];
+function rOntw(){
+ const L=S.studiedagen.slice().sort((a,b)=>String(a.datum||'9').localeCompare(String(b.datum||'9')));
+ $('sdList').innerHTML=L.map(d=>{const [st,k]=sdStatus(d),ap=String(d.actiepunten||'').split('\n').filter(x=>x.trim()).length;
+  return'<div class="ur" data-sd="'+esc(d.id)+'"><div><div class="t">'+esc(d.titel||'Studiedag')+'</div><div class="m">'+(d.datum?new Date(d.datum+'T12:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'}):'datum volgt')+(ap?' · '+ap+' actiepunt'+(ap>1?'en':''):'')+'</div></div><span class="sdst '+k+'">'+st+'</span></div>'}).join('')||'<div class="empty">Nog geen studiedagen. Voeg de eerste toe.</div>';
+ $('perSeg').innerHTML=Object.keys(PERIODES).map(k=>'<button data-per="'+k+'"'+(k===per?' class="on"':'')+'>'+k+(k===curPer?' · nu':'')+'</button>').join('');
+ $('perName').textContent=PERIODES[per];
+ const g=byId('leerdoelen',per+'-groep')||{};
+ $('ldGroep').innerHTML='<div class="gd" data-ld="groep"><div class="m">Groepsdoel directie &amp; CVB</div><div class="t">'+(g.doel?esc(g.doel):'<span style="color:var(--muted)">Nog geen groepsdoel. Klik om in te vullen.</span>')+'</div>'+(g.status?'<span class="dst '+esc(g.status)+'">'+DST[g.status]+'</span>':'')+'</div>';
+ $('ldGrid').innerHTML=[...new Set([...PERS(),...CVB()])].map(p=>{const d=byId('leerdoelen',per+'-'+p)||{};
+  return'<button class="pd" data-ld="'+esc(p)+'"><b>'+esc(p)+'</b><span class="t">'+(d.doel?esc(d.doel):'<span style="color:var(--muted)">Nog geen leerdoel</span>')+'</span>'+(d.status?'<span class="dst '+esc(d.status)+'">'+DST[d.status]+'</span>':'')+(d.reflectie?'<span class="m">Reflectie ingevuld</span>':'')+'</button>'}).join('')}
+let curSd=null;
+function openSd(id){const d=id?byId('studiedagen',id):{};if(!d)return;curSd=d;$('dSdT').textContent=id?'Studiedag':'Nieuwe studiedag';
+ $('sdD').value=d.datum||'';$('sdT').value=d.titel||'';$('sdU').value=d.uitwerking||'';$('sdA').value=d.actiepunten||'';$('sdB').value=d.borging||'';$('sdG').checked=!!d.geborgd;
+ $('sdDel').style.visibility=id?'visible':'hidden';armDel($('sdDel'),()=>{del('studiedagen',d.id);$('dSd').close();toast('Verwijderd')});$('dSd').showModal()}
+function sdFromForm(){const n=cl(curSd);n.id=n.id||uid();Object.assign(n,{datum:$('sdD').value,titel:$('sdT').value.trim(),uitwerking:$('sdU').value.trim(),actiepunten:$('sdA').value.trim(),borging:$('sdB').value.trim(),geborgd:$('sdG').checked});return n}
+$('fSd').onsubmit=e=>{e.preventDefault();const n=sdFromForm();put('studiedagen',n);$('dSd').close();toast('Studiedag opgeslagen')};
+$('sdToTodo').onclick=()=>{const n=sdFromForm();const ap=String(n.actiepunten).split('\n').map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(Boolean);if(!ap.length)return toast('Schrijf eerst actiepunten, één per regel');
+ const done=new Set(n.naarTodo||[]);let k=0;ap.forEach(a=>{if(done.has(a))return;put('todos',{id:uid(),titel:a,lijst:'',urgentie:'normaal',categorie:'Onderwijs & kwaliteit',klaar:false,created:TODAY,notitie:'Actiepunt studiedag'+(n.titel?' "'+n.titel+'"':'')+(n.datum?' ('+fd(n.datum)+')':'')});done.add(a);k++});
+ n.naarTodo=[...done];put('studiedagen',n);curSd=n;toast(k?k+' actiepunt'+(k>1?'en':'')+' op de directielijst gezet':'Deze actiepunten staan al op de lijst')};
+let curLd=null;
+function pickDst(s){$('ldS').innerHTML=Object.entries(DST).map(([k,v])=>'<button type="button" data-dst="'+k+'" class="'+(k===s?'on':'')+'">'+v+'</button>').join('');$('ldS').dataset.v=s||''}
+function openLd(who){const id=per+'-'+who,d=byId('leerdoelen',id)||{id,periode:per,wie:who};curLd=d;
+ $('dLdT').textContent=(who==='groep'?'Groepsdoel directie & CVB':'Leerdoel '+who)+' · '+PERIODES[per];
+ $('ldDoel').value=d.doel||'';$('ldAanpak').value=d.aanpak||'';$('ldRefl').value=d.reflectie||'';pickDst(d.status||'bezig');
+ $('ldPrev').hidden=!!d.doel||per==='P1';$('dLd').showModal()}
+$('ldPrev').onclick=()=>{const prev={P2:'P1',P3:'P2',P4:'P3'}[per],p=byId('leerdoelen',prev+'-'+curLd.wie);if(!p||!p.doel)return toast('Geen doel in de vorige periode');$('ldDoel').value=p.doel;$('ldAanpak').value=p.aanpak||''};
+$('fLd').onsubmit=e=>{e.preventDefault();const n=cl(curLd);Object.assign(n,{doel:$('ldDoel').value.trim(),aanpak:$('ldAanpak').value.trim(),reflectie:$('ldRefl').value.trim(),status:$('ldS').dataset.v||'bezig'});put('leerdoelen',n);$('dLd').close();toast('Leerdoel opgeslagen')};
+$('addSd').onclick=()=>openSd(null);
+
+function render(){rStart();rOntw();rJaar();rTeams();rTodo();rKlad();
  const b={todo:S.todos.filter(t=>!t.klaar&&(t.lijst||'')==='').length,kladblok:S.notities.filter(n=>!n.verwerkt).length};
  document.querySelectorAll('.tab').forEach(t=>{const n=b[t.dataset.v];t.innerHTML=esc(t.textContent.replace(/\d+$/,'').trim())+(n?'<em>'+n+'</em>':'')})}
 function show(v){if(!$('v-'+v))v='start';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('click',e=>{const T=e.target;
  const cz=T.closest('[data-close]');if(cz){cz.closest('dialog').close();return}
+ const sd=T.closest('[data-sd]');if(sd){openSd(sd.dataset.sd);return}
+ const ld=T.closest('[data-ld]');if(ld&&!T.closest('dialog')){openLd(ld.dataset.ld);return}
+ const pr=T.closest('[data-per]');if(pr){per=pr.dataset.per;rOntw();return}
+ const ds=T.closest('[data-dst]');if(ds){pickDst(ds.dataset.dst);return}
  const li=T.closest('[data-idea]');if(li&&!T.closest('dialog')){openIdea(li.dataset.idea);return}
  const kk=T.closest('[data-k]');if(kk){idK=kk.dataset.k;rStart();return}
  const pu=T.closest('[data-pu]');if(pu){pickUrg(pu.dataset.pu);return}
