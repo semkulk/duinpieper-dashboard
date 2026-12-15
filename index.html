@@ -128,6 +128,44 @@ dialog::backdrop{background:#0b2a3acc}
 .conn{font-size:13px;color:var(--muted);margin:0 0 12px}.conn.warn{color:var(--achter)}
 #gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:60;padding:16px}#gate[hidden]{display:none}
 #gate form{max-width:420px;width:100%;display:grid;gap:12px;text-align:left}#gate img{height:52px;width:auto;justify-self:start}
+.pinhold{width:52px;height:56px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;flex:none;background:#fbfdfe}
+.pin{position:relative;display:block;width:30px;height:46px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.pin::before{content:"";position:absolute;left:3px;top:0;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff9a9a 0 18%,#e23b3b 45%,#a81e1e 100%);box-shadow:0 2px 3px rgba(0,0,0,.25);z-index:1}
+.pin::after{content:"";position:absolute;left:14px;top:20px;width:2px;height:26px;background:linear-gradient(#8d99a1,#cfd6da);border-radius:0 0 2px 2px}
+.pin.drag{position:fixed;z-index:90;pointer-events:none;cursor:grabbing;transform:rotate(-18deg);transform-origin:15px 46px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.2))}
+.alerts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.alerts:empty{display:none}
+.cloud{border:0;background:#eef5f9;color:var(--ink);border-radius:99px;padding:8px 14px;font-size:14px;display:inline-flex;gap:6px;align-items:center;cursor:pointer}.cloud b{color:var(--blue)}.cloud:hover{background:var(--blue2)}
+.balloons{margin-top:12px;border-radius:12px;padding:18px 10px 10px;min-height:200px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 14px;
+ background:radial-gradient(ellipse 60px 22px at 12% 18%,#fff 98%,transparent),radial-gradient(ellipse 44px 16px at 18% 22%,#fff 98%,transparent),radial-gradient(ellipse 70px 24px at 84% 70%,#fff 98%,transparent),radial-gradient(ellipse 46px 16px at 78% 74%,#fff 98%,transparent),linear-gradient(#dcefff,#f3f9fd)}
+.balloons .empty{background:transparent;border:0;align-self:center;width:100%}
+.bal{--bc:#8b5a2b;--bt:#fff;position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:bob 5s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 100%}
+.bal .bb{position:relative;width:118px;height:136px;border-radius:50% 50% 48% 48%/44% 44% 56% 56%;display:flex;align-items:center;justify-content:center;padding:14px 12px 18px;text-align:center;color:var(--bt);
+ background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.6) 0 9%,rgba(255,255,255,0) 24%),var(--bg2,var(--bc));box-shadow:inset -8px -10px 18px rgba(0,0,0,.14);transition:transform .15s}
+.bal .bb::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:6px solid transparent;border-bottom:9px solid var(--bk,var(--bc));border-top:0}
+.bal .bt{font-size:13px;line-height:1.25;font-weight:500;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;hyphens:auto}
+.bal .str{width:1.5px;height:30px;background:#9aa7ae;margin-top:2px}
+.bal .tag{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;max-width:150px;text-align:center;line-height:1.3}
+.bal .tag .dl{font-size:12px}.bal .tag i{font-style:normal;color:var(--muted);display:block}
+.bal .ex{position:absolute;top:6px;right:-4px;background:#d63a3a;color:#fff;border:2px solid #fff;border-radius:50%;width:24px;height:24px;font-size:13px;font-weight:700;display:grid;place-items:center;z-index:1}
+.bal:hover .bb,.bal.aim .bb{transform:scale(1.07)}.bal.aim .bb{box-shadow:inset -8px -10px 18px rgba(0,0,0,.14),0 0 0 3px #e23b3b}
+.bal:nth-child(3n+2){margin-top:22px}.bal:nth-child(3n){margin-top:8px}
+.bal.sm{animation-duration:6s}.bal.sm .bb{width:84px;height:98px;padding:10px 8px 14px}.bal.sm .bt{font-size:11px;-webkit-line-clamp:4}.bal.sm .str{height:18px}.bal.sm .tag{font-size:11px;padding:2px 6px}.bal.sm:nth-child(n){margin-top:0}
+.bal.pop{animation:none;pointer-events:none}.bal.pop .bb{animation:knal .32s ease-out forwards}.bal.pop .str,.bal.pop .tag{animation:val .6s ease-in forwards}
+.boom{position:absolute;left:50%;top:60px;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;color:var(--bc);animation:boom .5s ease-out forwards;
+ box-shadow:0 -40px 0 currentColor,28px -28px 0 currentColor,40px 0 0 currentColor,28px 28px 0 currentColor,0 40px 0 currentColor,-28px 28px 0 currentColor,-40px 0 0 currentColor,-28px -28px 0 currentColor}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes knal{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1.5);opacity:0}}
+@keyframes val{to{transform:translateY(40px);opacity:0}}
+@keyframes boom{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bal{animation:none}}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.wd{border-radius:12px;background:#f6fafc;padding:8px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:150px}
+.wd h3{margin:0;font-size:13px;font-weight:600;color:var(--muted);text-transform:capitalize}.wd.nu{background:var(--blue2)}.wd.nu h3{color:var(--blue)}
+.wd .bs{display:flex;flex-direction:column;align-items:center;gap:8px}.wd .leeg{color:#b6c3ca;font-size:13px;margin-top:30px}
+.toast button{background:none;border:0;color:#9fd3f0;font-weight:600;margin-left:10px;padding:0;text-decoration:underline;cursor:pointer}
+@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}.wd{flex-direction:row;align-items:center;min-height:0;padding:8px 10px;gap:12px}.wd h3{width:58px;flex:none;text-align:left}.wd .bs{flex-direction:row;flex-wrap:wrap;align-items:flex-start}.wd.leeg-dag{display:none}.week .empty{grid-column:1/-1}}
+@media(max-width:520px){.bal .bb{width:96px;height:112px;padding:10px 9px 14px}.bal .bt{font-size:12px}.balloons{gap:6px 8px;padding:14px 4px 8px}.bal .tag{max-width:116px}}
+.g2sb{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
 @media(max-width:800px){.g2s{grid-template-columns:minmax(0,1fr)}.add2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add2 input:first-child{grid-column:1/-1}.trow{grid-template-columns:40px minmax(0,1fr)}.trow .r{grid-column:2;justify-content:flex-start}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add input:first-child{grid-column:1/-1}.hs .hh{grid-template-columns:minmax(0,1fr) auto}.hs .bar{grid-column:1/-1;order:3}}
 @media(max-width:600px){.tree{aspect-ratio:1/1.25}.leaf{width:68px;min-height:34px;font-size:10px;line-height:1.25;padding:5px}.leaf span{-webkit-line-clamp:2}}
 @media(max-width:520px){.df{flex-wrap:wrap}.df>.row{margin-left:auto}.two{grid-template-columns:minmax(0,1fr)}.top .t{display:none}.top img{height:38px}.it{grid-template-columns:minmax(0,1fr)}}
@@ -154,13 +192,11 @@ dialog::backdrop{background:#0b2a3acc}
 
 <section class="view on" id="v-start">
  <div class="hello"><h1 id="hi">Goedemorgen</h1><p class="sub" id="hiSub" style="margin:0"></p></div>
- <div class="g2s">
-  <div class="card"><h2 class="ct">Nu belangrijk</h2><p class="sub">Urgente taken en taken over de deadline van de directie en de CVB, en wat in het jaarplan aandacht vraagt.</p><div id="stUrg"></div></div>
-  <div class="card"><h2 class="ct">Deze week</h2><p class="sub">Deadlines in de komende zeven dagen.</p><div id="stWeek"></div></div>
- </div>
- <div class="g2s" style="margin-top:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)">
+ <div class="card sky"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h2 class="ct">Nu belangrijk</h2><p class="sub" style="margin:2px 0 0">Klik op een ballon om de taak te openen. Sleep de punaise naar een ballon: hij knapt en de taak is afgerond.</p></div><div class="pinhold" title="Sleep de punaise naar een ballon"><span class="pin" data-pin role="img" aria-label="Punaise"></span></div></div><div class="alerts" id="stAl"></div><div class="balloons" id="stUrg"></div></div>
+ <div class="card" style="margin-top:16px"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h2 class="ct">Deze week</h2><p class="sub" style="margin:2px 0 0">De andere deadlines van de komende zeven dagen, per dag.</p></div><div class="pinhold" title="Sleep de punaise naar een ballon"><span class="pin" data-pin role="img" aria-label="Punaise"></span></div></div><div class="week" id="stWeek"></div></div>
+ <div class="g2s g2sb" style="margin-top:16px">
   <div class="card"><div class="row"><h2 class="ct" style="flex:1">Studiedagen</h2><button class="btn sm" id="addSd">+ Studiedag</button></div><p class="sub">Leg per studiedag de uitwerking en actiepunten vast, en hoe we het borgen in ons toekomstplan.</p><div id="sdList"></div></div>
-  <div class="card"><div class="row"><h2 class="ct" style="flex:1">Leerdoelen</h2><div class="seg" id="perSeg"></div></div><p class="sub" id="perName" style="margin:4px 0 10px"></p><div id="ldGroep"></div><div class="pgrid" id="ldGrid"></div><p class="sub" style="margin:10px 0 0;font-size:13px">Iedereen een eigen leerdoel per periode, om samen met directie en CVB op te reflecteren.</p></div>
+  <div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><h2 class="ct" style="flex:1">Leerdoelen</h2><div class="seg" id="perSeg"></div></div><p class="sub" id="perName" style="margin:4px 0 10px"></p><div id="ldGroep"></div><div class="pgrid" id="ldGrid"></div><p class="sub" style="margin:10px 0 0;font-size:13px">Iedereen een eigen leerdoel per periode, om samen met directie en CVB op te reflecteren.</p></div>
  </div>
  <div class="card" style="margin-top:16px"><div class="row"><h2 class="ct" style="flex:1">Ideeënboom</h2><span class="sub" style="margin:0">Hang een idee of wens in de boom. Klik op een kaartje om het te lezen.</span></div>
   <form id="ideaForm" class="ideaAdd"><textarea id="idT" placeholder="Schrijf een idee of wens…" required></textarea><div class="row"><input id="idD" placeholder="Van wie (optioneel)" list="people" style="flex:1;min-width:140px"><div class="kl" id="idK"></div><button class="btn pri">Ophangen</button></div></form>
@@ -311,7 +347,7 @@ const stB=s=>'<span class="st '+esc(s)+'">'+esc(ST[s]||s)+'</span>';
 const att=d=>['risico','achter'].includes(d.status)||(d.deadline&&d.deadline<TODAY&&d.status!=='behaald');
 function cnt(L){const c={total:L.length};ORD.forEach(s=>c[s]=0);L.forEach(d=>c[d.status||'gepland']++);return c}
 const bar=c=>'<div class="bar">'+ORD.filter(s=>c[s]).map(s=>'<i title="'+ST[s]+': '+c[s]+'" style="width:'+(c[s]/c.total*100)+'%;background:'+COL[s]+'"></i>').join('')+'</div>';
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
+function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.type='button';b.textContent='Ongedaan maken';b.onclick=()=>{t.classList.remove('on');undo()};t.appendChild(b)}t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),undo?6000:2400)}
 let lst='',fil='',me='';try{lst=localStorage.getItem('dp-lijst')||'';me=localStorage.getItem('dp-me')||''}catch(e){}
 
 /* ---------- opslag ---------- */
@@ -431,18 +467,32 @@ $('xCopy').onclick=async()=>{const o={};COLS.forEach(c=>o[c]=S[c]);try{await nav
 $('logout').onclick=()=>{try{localStorage.removeItem('duinpieper-code')}catch(e){}location.reload()};
 
 /* ---------- render & klikken ---------- */
+const BRUIN=['#8b5a2b','#fff'];
+function balloon(t,k,cls,lijst){const g=grpsOf(t.wie),c1=g[0]?GK[g[0].toLowerCase()]:BRUIN,c2=g[1]&&GK[g[1].toLowerCase()];
+ let st='--bc:'+c1[0]+';--bt:'+c1[1]+';--d:-'+((k*1.7)%5).toFixed(1)+'s';if(c2)st+=';--bg2:linear-gradient(100deg,'+c1[0]+' 50%,'+c2[0]+' 50%);--bt:#fff';
+ const late=t.deadline&&t.deadline<TODAY,info=cls?'':(dlTxt(t)||(urg(t)==='hoog'?'<span class="dl laat">urgent</span>':''));
+ return'<div class="bal '+cls+'" data-todo="'+esc(t.id)+'" style="'+st+'" title="'+esc(t.titel+(t.wie?' · '+t.wie:''))+'">'+((late||urg(t)==='hoog')&&!cls?'<span class="ex" aria-label="Urgent">!</span>':'')+'<div class="bb"><span class="bt"'+(c2?' style="text-shadow:0 1px 2px rgba(0,0,0,.45)"':'')+'>'+esc(t.titel)+'</span></div><div class="str"></div><div class="tag">'+(info?info:'')+'<i>'+esc([...new Set([g.length?g.join(' / '):(t.categorie||''),cls?'':lijst].filter(Boolean))].join(' · ')||lijst)+'</i></div></div>'}
+function popBalloon(b){const id=b.dataset.todo,t=byId('todos',id);if(!t||b.classList.contains('pop'))return;const bm=document.createElement('span');bm.className='boom';b.appendChild(bm);b.classList.add('pop');
+ setTimeout(()=>{const n=cl(t);n.klaar=true;n.klaarOp=TODAY;put('todos',n);toast('Knal! Afgerond: '+(t.titel.length>40?t.titel.slice(0,38)+'…':t.titel),()=>{const o=byId('todos',id);if(o){const m=cl(o);m.klaar=false;m.klaarOp='';put('todos',m)}})},420)}
+document.addEventListener('pointerdown',e=>{const p=e.target.closest('[data-pin]');if(!p)return;e.preventDefault();
+ const g=p.cloneNode();g.removeAttribute('data-pin');g.classList.add('drag');document.body.appendChild(g);p.style.visibility='hidden';let aim=null;
+ const mv=ev=>{g.style.left=(ev.clientX-15)+'px';g.style.top=(ev.clientY-46)+'px';const el=document.elementFromPoint(ev.clientX,ev.clientY),b=el&&el.closest('.bal');if(b!==aim){aim&&aim.classList.remove('aim');aim=b;b&&b.classList.add('aim')}};
+ const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();p.style.visibility='';aim&&aim.classList.remove('aim');if(ev.type==='pointerup'&&aim)popBalloon(aim)};
+ mv(e);addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
 const KL=['geel','groen','blauw','roze'];let idK='geel';
 function rStart(){const h=new Date().getHours();$('hi').textContent=(h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond')+(me?', '+me:'');
  $('hiSub').textContent=new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const sh=S.todos.filter(t=>!t.klaar&&((t.lijst||'')===''||t.lijst==='CVB'||(me&&t.lijst===me))),ln=t=>t.lijst==='CVB'?'CVB':t.lijst?t.lijst:'Directie';
  const U=sh.filter(t=>(t.deadline&&t.deadline<TODAY)||urg(t)==='hoog').sort((a,b)=>String(a.deadline||'9').localeCompare(String(b.deadline||'9')));
  const A=jaar().filter(att),kn=S.notities.filter(n=>!n.verwerkt).length;
- $('stUrg').innerHTML=(U.slice(0,8).map(t=>'<div class="ur" data-todo="'+esc(t.id)+'"><div><div class="t">'+esc(t.titel)+'</div><div class="m">'+[ln(t),t.wie&&wieHtml(t.wie)].filter(Boolean).join(' · ')+'</div></div><div class="row" style="gap:8px">'+dlTxt(t)+'<span class="u '+urg(t)+'">'+UL[urg(t)]+'</span></div></div>').join('')+
-  (U.length>8?'<div class="ur" data-go="todo"><div class="t" style="color:var(--blue)">Nog '+(U.length-8)+' urgente taken bekijken</div></div>':'')+
-  (A.length?'<div class="ur" data-go="jaarplan" data-f2="aandacht"><div><div class="t">'+A.length+' jaarplanactiviteit'+(A.length>1?'en vragen':' vraagt')+' aandacht</div><div class="m">'+A.slice(0,3).map(d=>esc(d.titel.length>60?d.titel.slice(0,58)+'…':d.titel)).join(' · ')+'</div></div><span class="st risico">Jaarplan</span></div>':'')+
-  (kn?'<div class="ur" data-go="kladblok"><div><div class="t">'+kn+' notitie'+(kn>1?'s':'')+' in het kladblok</div><div class="m">Wachten op verwerking</div></div><span class="chip">Kladblok</span></div>':''))||'<div class="empty">Niets urgents. Mooi zo!</div>';
- const W=sh.filter(t=>t.deadline&&days(t.deadline)>=0&&days(t.deadline)<=7).sort((a,b)=>a.deadline<b.deadline?-1:1);
- $('stWeek').innerHTML=W.map(t=>'<div class="ur" data-todo="'+esc(t.id)+'"><div><div class="t">'+esc(t.titel)+'</div><div class="m">'+ln(t)+'</div></div>'+dlTxt(t)+'</div>').join('')||'<div class="empty">Geen deadlines deze week.</div>';
+ const UI=new Set(U.map(t=>t.id)),MAX=12;
+ $('stUrg').innerHTML=U.slice(0,MAX).map((t,k)=>balloon(t,k,'',ln(t))).join('')||'<div class="empty">Niets urgents. Geen ballonnen vandaag!</div>';
+ $('stAl').innerHTML=(U.length>MAX?'<button class="cloud" data-go="todo">Nog <b>'+(U.length-MAX)+'</b> urgente taken bekijken</button>':'')+
+  (A.length?'<button class="cloud" data-go="jaarplan" data-f2="aandacht" title="'+esc(A.slice(0,3).map(d=>d.titel).join(' · '))+'"><b>'+A.length+'</b> jaarplanactiviteit'+(A.length>1?'en vragen':' vraagt')+' aandacht</button>':'')+
+  (kn?'<button class="cloud" data-go="kladblok"><b>'+kn+'</b> notitie'+(kn>1?'s':'')+' in het kladblok</button>':'');
+ const W=sh.filter(t=>!UI.has(t.id)&&t.deadline&&days(t.deadline)>=0&&days(t.deadline)<=6);
+ $('stWeek').innerHTML=(W.length?'':'<div class="empty">Geen andere deadlines deze week.</div>')+Array.from({length:7},(_,i)=>{const d=new Date(TODAY+'T12:00');d.setDate(d.getDate()+i);const ds=d.toISOString().slice(0,10),L=W.filter(t=>t.deadline===ds).sort((a,b)=>({hoog:0,normaal:1,laag:2})[urg(a)]-({hoog:0,normaal:1,laag:2})[urg(b)]);
+  return'<div class="wd'+(i===0?' nu':'')+(L.length?'':' leeg-dag')+'"><h3>'+(i===0?'Vandaag':d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric'}))+'</h3><div class="bs">'+(L.map((t,k)=>balloon(t,k+i,'sm',ln(t))).join('')||'<span class="leeg">–</span>')+'</div></div>'}).join('');
  $('idK').innerHTML=KL.map(k=>'<button type="button" class="c-'+k+(k===idK?' on':'')+'" data-k="'+k+'" aria-label="Kleur '+k+'"></button>').join('');
  {const L=S.ideeen.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)),n=L.length;
   $('wall').innerHTML=L.map((i,k)=>{const r=Math.sqrt((k+.6)/Math.max(n,3)),th=k*2.39996+.6,x=50+r*Math.cos(th)*37,y=37+r*Math.sin(th)*26,rot=((k*37)%9)-4;
