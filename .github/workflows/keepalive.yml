@@ -1,0 +1,17 @@
+# Houdt de Supabase-database wakker: gratis projecten worden na 7 dagen zonder gebruik gepauzeerd.
+# Twee keer per week een lichte aanroep (met een ongeldige code, dus er worden geen gegevens gelezen).
+name: Database wakker houden
+on:
+  schedule:
+    - cron: '17 5 * * 1,4'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Database aanroepen
+        run: |
+          curl -fsS -X POST "https://cjqctrhhrcbxuslrxeoz.supabase.co/rest/v1/rpc/dash_check" \
+            -H "apikey: sb_publishable_x7aIxuPwyE2KoFu1QVVVWQ_OJjyKZWb" \
+            -H "Content-Type: application/json" \
+            -d '{"p_code":"keepalive"}'
