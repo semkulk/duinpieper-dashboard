@@ -144,6 +144,9 @@ dialog::backdrop{background:#0b2a3acc}
 .toast button{background:none;border:0;color:#9fd3f0;font-weight:600;margin-left:10px;padding:0;text-decoration:underline;cursor:pointer}
 @media(max-width:520px){.bal .bb{width:96px;height:112px;padding:10px 9px 14px}.bal .bt{font-size:12px}.balloons{gap:6px 8px;padding:14px 4px 8px}.bal .tag{max-width:116px}}
 [hidden]{display:none!important}
+.ms{display:inline-flex;gap:10px;align-items:center;justify-content:center}.msq{display:grid;grid-template-columns:8px 8px;gap:2px}.msq i{width:8px;height:8px;display:block}.msq i:nth-child(1){background:#f25022}.msq i:nth-child(2){background:#7fba00}.msq i:nth-child(3){background:#00a4ef}.msq i:nth-child(4){background:#ffb900}
+#codeBox summary{cursor:pointer}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer;background:#fff}.lrow:first-child{border-top:0}.lrow:hover{background:#f8fbfc}.lrow .m{font-size:13px;color:var(--muted)}.lrow.off{opacity:.55}
 .tab em.r{background:#d64545}
 .hello{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}.hello .sub{margin:0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -189,12 +192,12 @@ details.hs>summary.hh{grid-template-columns:18px minmax(0,1fr) 200px auto}detail
 </style>
 </head>
 <body>
-<div id="gate" hidden><form id="gateForm" class="card"><img src="logo.png" alt="De Duinpieper"><h2>Directiedashboard</h2><p class="sub" style="margin:0">Vul de schoolcode in. Op elk apparaat hoef je dit maar één keer te doen.</p><label for="gateCode" class="sub" style="margin:0">Schoolcode</label><input id="gateCode" type="password" autocomplete="current-password" required><button class="btn pri">Openen</button><p id="gateMsg" class="conn" style="margin:0"></p></form></div>
+<div id="gate" hidden><form id="gateForm" class="card"><img src="logo.png" alt="De Duinpieper"><h2>Directiedashboard</h2><p class="sub" style="margin:0">Log in met je Microsoft-schoolaccount.</p><button class="btn pri ms" type="button" id="msLogin"><span class="msq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Inloggen met Microsoft</button><p id="gateMsg" class="conn" style="margin:0"></p><button class="lnk" type="button" id="gateOut" hidden style="justify-self:start;font-size:14px">Uitloggen en ander account kiezen</button><details id="codeBox"><summary class="sub" style="margin:0;font-size:14px">Inloggen met de schoolcode (tijdelijk, alleen directie)</summary><div style="display:grid;gap:10px;margin-top:10px"><label for="gateCode" class="sub" style="margin:0">Schoolcode</label><input id="gateCode" type="password" autocomplete="current-password"><button class="btn">Openen met code</button></div></details></form></div>
 
 <header class="top"><div class="wrap">
  <img src="logo.png" alt="De Duinpieper">
  <div class="t"><b>Directiedashboard</b>Jaarplan <span id="jaar">2026–2027</span></div>
- <span class="sp"></span><button class="lnk" id="setBtn">Instellingen</button>
+ <span class="sp"></span><span class="sub" id="whoTop" style="margin:0;font-size:14px"></span><button class="lnk" id="setBtn">Instellingen</button>
 </div></header>
 <nav><div class="wrap tabs" id="tabs">
  <button class="tab on" data-v="start" data-n="Start">Start</button>
@@ -373,11 +376,25 @@ details.hs>summary.hh{grid-template-columns:18px minmax(0,1fr) 200px auto}detail
 
 <dialog id="dSet"><div class="dh"><h2>Instellingen</h2><button class="x" data-close aria-label="Sluiten">×</button></div>
  <div class="db">
-  <div class="f"><label for="cMe">Dit apparaat is van</label><select id="cMe"></select><span class="sub" style="margin:0;font-size:13px">Bepaalt wat je ziet bij "Mijn taken". Dit is geen beveiliging.</span></div>
-  <div class="f"><label for="cP">Persoonlijke to-do-lijsten (namen, met komma's)</label><input id="cP"></div>
+  <div class="f" id="cWho" hidden><span class="l">Ingelogd als</span><b id="cWhoT"></b></div>
+  <div class="row" id="ledenRow" hidden><button class="btn pri" type="button" id="ledenBtn">Mensen koppelen en ontkoppelen</button><span class="sub" style="margin:0;font-size:13px">Alleen de beheerder ziet dit.</span></div>
+  <div class="f" id="cMeF"><label for="cMe">Dit apparaat is van</label><select id="cMe"></select><span class="sub" style="margin:0;font-size:13px">Bepaalt wat je ziet bij "Mijn taken". Dit is geen beveiliging.</span></div>
+  <div id="cDir"><div class="f"><label for="cP">Persoonlijke to-do-lijsten (namen, met komma's)</label><input id="cP"></div>
   <div class="f"><label for="cC">Leden CVB (namen, met komma's)</label><input id="cC"></div>
-  <div class="f"><label for="cJ">Schooljaar</label><input id="cJ"></div>
-  <div class="row"><button class="btn pri" id="cSave">Opslaan</button><span class="sp"></span><button class="btn sm" id="xCopy">Back-up kopiëren</button><button class="btn sm" id="logout">Uitloggen op dit apparaat</button></div>
+  <div class="f"><label for="cJ">Schooljaar</label><input id="cJ"></div></div>
+  <div class="row"><button class="btn pri" id="cSave">Opslaan</button><span class="sp"></span><button class="btn sm" id="xCopy">Back-up kopiëren</button><button class="btn sm" id="logout">Uitloggen</button></div>
+ </div></dialog>
+<dialog id="dLeden" style="width:min(760px,calc(100vw - 20px))"><div class="dh"><h2>Mensen koppelen</h2><button class="x" data-close aria-label="Sluiten">×</button></div>
+ <div class="db">
+  <p class="sub" style="margin:0">Iemand kan pas inloggen als je het Microsoft-schoolaccount hier koppelt. <b>Directie</b> ziet alles, ook personeelszaken: geef die rol alleen aan de directie. De rechten worden in de database gecontroleerd.</p>
+  <div class="list" id="ledenList"></div>
+  <form id="fLid" class="card" style="display:grid;gap:10px;background:var(--bg)">
+   <b id="fLidT">Nieuw account koppelen</b>
+   <div class="two"><div class="f"><label for="lE">E-mailadres (Microsoft)</label><input id="lE" type="email" required placeholder="naam@resonansonderwijs.nl"></div><div class="f"><label for="lN">Naam in het dashboard</label><input id="lN" required placeholder="Zoals op de lijsten, bijv. Kelly"></div></div>
+   <div class="two"><div class="f"><label for="lR">Rol</label><select id="lR"><option value="cvb">CvB</option><option value="ib">Intern begeleider</option><option value="orthopedagoog">Orthopedagoog</option><option value="medewerker">Medewerker</option><option value="directie">Directie (ziet alles)</option></select></div>
+    <div class="f"><span class="l">Ziet ook</span><label class="chk"><input type="checkbox" id="lC"> De CvB-lijst</label><label class="chk"><input type="checkbox" id="lA" checked> Account actief</label></div></div>
+   <div class="row"><button class="btn pri">Opslaan</button><button class="btn" type="button" id="lNew">Leegmaken</button><span class="sp"></span><button class="btn del" type="button" id="lDel" hidden>Ontkoppelen</button></div>
+  </form>
  </div></dialog>
 <dialog id="dNote"><div class="dh"><h2>Nieuwe notitie</h2><button class="x" data-close aria-label="Sluiten">×</button></div>
  <div class="db"><textarea id="nTxt" style="min-height:180px" placeholder="Aantekeningen van een overleg, actiepunten of nieuws over een activiteit"></textarea><label class="sub" style="margin:0;display:flex;gap:8px;align-items:center">Geschreven door <select id="nDoor"></select></label></div>
@@ -404,7 +421,7 @@ const byId=(c,id)=>S[c].find(x=>x.id===id);
 const cfg=()=>byId('cfg','main')||{};
 const PERS=()=>Array.isArray(cfg().personen)&&cfg().personen.length?cfg().personen:['Sem','Natalie'];
 const CVB=()=>Array.isArray(cfg().cvb)&&cfg().cvb.length?cfg().cvb:['Kelly','Denise','Mandy'];
-const LISTS=()=>[['','Directie'],['CVB','CVB'],...PERS().map(p=>[p,p])];
+const LISTS=()=>isDir()?[['','Directie'],['CVB','CVB'],...PERS().map(p=>[p,p])]:[...((WHO.lijsten||[]).map(l=>[l,l])),[me,me]];
 const GROEPEN=()=>[...new Set(['Onderwijs','Sociaal-emotionele ontwikkeling',...S.teams.map(t=>t.groep).filter(Boolean)])];
 const jaar=()=>S.doelen.filter(d=>d.soort!=='koers');
 const stB=s=>'<span class="st '+esc(s)+'">'+esc(ST[s]||s)+'</span>';
@@ -418,8 +435,20 @@ let fil='',me='';try{me=localStorage.getItem('dp-me')||''}catch(e){}
 const SB='https://cjqctrhhrcbxuslrxeoz.supabase.co/rest/v1',SBKEY='sb_publishable_x7aIxuPwyE2KoFu1QVVVWQ_OJjyKZWb';
 let CODE='';try{CODE=localStorage.getItem('duinpieper-code')||''}catch(e){}
 let pending=0;const queue={};
-async function rpc(fn,args){const r=await fetch(SB+'/rpc/'+fn,{method:'POST',headers:{'apikey':SBKEY,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_code:CODE},args||{}))});if(!r.ok)throw new Error(r.status+' '+await r.text());const t=await r.text();return t?JSON.parse(t):null}
-function fail(e){console.error(e);toast('Opslaan mislukt. Controleer je verbinding en probeer het opnieuw.')}
+const AUTH='https://cjqctrhhrcbxuslrxeoz.supabase.co/auth/v1';
+let SESS=null,WHO=null,AUTHERR='';try{SESS=JSON.parse(localStorage.getItem('dp-sess')||'null')}catch(e){}
+function saveSess(x){SESS=x;try{x?localStorage.setItem('dp-sess',JSON.stringify(x)):localStorage.removeItem('dp-sess')}catch(e){}}
+(()=>{const h=location.hash;if(h.includes('access_token=')){const q=new URLSearchParams(h.slice(1));saveSess({at:q.get('access_token'),rt:q.get('refresh_token'),exp:Date.now()+(+q.get('expires_in')||3600)*1000});history.replaceState(null,'',location.pathname+'#start')}
+ else if(h.includes('error_description=')){const q=new URLSearchParams(h.slice(1));AUTHERR=q.get('error_description')||'Inloggen is niet gelukt.';history.replaceState(null,'',location.pathname+'#start')}})();
+async function refresh(){if(!SESS||!SESS.rt)return false;try{const r=await fetch(AUTH+'/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SESS.rt})});if(!r.ok){if(r.status>=400&&r.status<500)saveSess(null);return false}
+ const j=await r.json();saveSess({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000});return true}catch(e){return false}}
+async function rpc(fn,args,retry){const auth=!!SESS;if(auth&&Date.now()>SESS.exp-60000)await refresh();
+ const name=auth?fn.replace(/^dash_/,'dash2_'):fn,h={'apikey':SBKEY,'Content-Type':'application/json'};if(auth&&SESS)h.Authorization='Bearer '+SESS.at;
+ const r=await fetch(SB+'/rpc/'+name,{method:'POST',headers:h,body:JSON.stringify(auth?(args||{}):Object.assign({p_code:CODE},args||{}))});
+ if(r.status===401&&auth&&!retry&&await refresh())return rpc(fn,args,true);
+ if(!r.ok)throw new Error(r.status+' '+await r.text());const t=await r.text();return t?JSON.parse(t):null}
+const isDir=()=>!WHO||WHO.rol==='directie';
+function fail(e){console.error(e);if(/geen rechten|42501|niet gekoppeld/.test(String(e))){toast('Dit mag je niet wijzigen met jouw account.');lastSig='';load()}else toast('Opslaan mislukt. Controleer je verbinding en probeer het opnieuw.')}
 function put(col,o){o=cl(o);o.upd=Date.now();const a=S[col],i=a.findIndex(x=>x.id===o.id);if(i<0)a.push(o);else a[i]=o;render();
  const k=col+'/'+o.id,{id,...data}=o;pending++;queue[k]=(queue[k]||Promise.resolve()).then(()=>rpc('dash_put',{p_col:col,p_id:id,p_data:data})).catch(fail).finally(()=>pending--)}
 function del(col,id){S[col]=S[col].filter(x=>x.id!==id);render();const k=col+'/'+id;pending++;queue[k]=(queue[k]||Promise.resolve()).then(()=>rpc('dash_del',{p_col:col,p_id:id})).catch(fail).finally(()=>pending--)}
@@ -435,11 +464,11 @@ const savedMsg=c=>c?'Opgeslagen. Iemand anders had dit intussen ook aangepast; b
 /* ---------- wie ben ik & welke taken ---------- */
 const splitW=w=>String(w||'').split(/\s*(?:\/|,|&|\ben\b)\s*/i).map(x=>x.trim()).filter(Boolean);
 const wieHas=(w,p)=>!!p&&splitW(w).some(x=>x.toLowerCase()===p.toLowerCase());
-const TEAM=()=>CVB().includes(me)?'CVB':'';
-const TEAMN=()=>CVB().includes(me)?'CvB':'Directie';
+const TEAM=()=>isDir()?(CVB().includes(me)?'CVB':''):((WHO.lijsten||[])[0]||me);
+const TEAMN=()=>lnm(TEAM());
 const lnm=k=>k==='CVB'?'CvB':k?k:'Directie';
 const mine=t=>!!me&&((t.lijst||'')===me||wieHas(t.wie,me));
-const shared=t=>{const l=t.lijst||'';return l===''||l==='CVB'||mine(t)};
+const shared=t=>{if(!isDir())return true;const l=t.lijst||'';return l===''||l==='CVB'||mine(t)};
 let sc='alles',scL='';try{sc=localStorage.getItem('dp-sc')||'alles'}catch(e){}
 const inScope=t=>sc==='mijn'?mine(t):sc==='team'?(t.lijst||'')===TEAM():scL!==''?(t.lijst||'')===(scL==='-'?'':scL):shared(t);
 const bucket=t=>{if(!t.deadline)return'geen';const d=days(t.deadline);return d<0?'laat':d===0?'vandaag':d<=7?'week':'later'};
@@ -493,7 +522,7 @@ const grpsOf=w=>splitW(w).filter(x=>GK[x.toLowerCase()]).map(x=>x[0].toUpperCase
 const wieHtml=w=>{if(!w)return'';const parts=splitW(w);
  return parts.every(x=>GK[x.toLowerCase()])?parts.map(x=>{const c=GK[x.toLowerCase()];return'<span class="grp" style="background:'+c[0]+';color:'+c[1]+'">'+esc(x)+'</span>'}).join(' '):esc(w)};
 const CATS=['Personeel & formatie','Onderwijs & kwaliteit','Leerlingen & zorg','Communicatie & ouders','Organisatie & gebouw','ICT'];
-const catOpts=(sel,first)=>'<option value="">'+first+'</option>'+CATS.map(c=>'<option'+(c===sel?' selected':'')+'>'+esc(c)+'</option>').join('');
+const catOpts=(sel,first)=>'<option value="">'+first+'</option>'+CATS.filter(c=>isDir()||c!=='Personeel & formatie'||c===sel).map(c=>'<option'+(c===sel?' selected':'')+'>'+esc(c)+'</option>').join('');
 const urg=t=>t.urgentie||(t.ster?'hoog':'normaal');
 function dlTxt(t){if(!t.deadline)return'';const n=days(t.deadline);if(t.klaar)return'<span class="dl">'+fd(t.deadline)+'</span>';
  return'<span class="dl'+(n<0?' laat':n<=7?' snel':'')+'">'+(n<0?'te laat · '+fd(t.deadline):n===0?'vandaag':n===1?'morgen':n<=7?'over '+n+' dagen':fd(t.deadline))+'</span>'}
@@ -538,7 +567,7 @@ function done(id,el){const t=byId('todos',id);if(!t)return;const go=()=>{const n
  if(el&&el.classList.contains('bal'))popBalloon(el,go);else go()}
 
 /* ---------- notities ---------- */
-const noteBy=()=>[...PERS(),...CVB(),'Directie'];
+const noteBy=()=>WHO?[me]:[...PERS(),...CVB(),'Directie'];
 function fillDoor(sel){const v=sel.value,opt=noteBy();sel.innerHTML=opt.map(p=>'<option>'+esc(p)+'</option>').join('');sel.value=v||(opt.includes(me)?me:opt[0]);if(sel.selectedIndex<0)sel.selectedIndex=0}
 function rKlad(){fillDoor($('kbDoor'));
  const srt=(a,b)=>(b.ts||0)-(a.ts||0),o=S.notities.filter(n=>!n.verwerkt).sort(srt);$('kbOpenT').textContent='Te verwerken'+(o.length?' ('+o.length+')':'');
@@ -567,7 +596,7 @@ function openDoel(id){const d=id?byId('doelen',id):{soort:'jaar',status:'gepland
  $('eE').value=d.eigenaar||'';$('eD').value=d.deadline||'';$('eA').value=d.ambitie||'';$('eLog').innerHTML=logHtml(d.log);
  const tk=id?S.todos.filter(t=>t.linkId===id).sort((a,b)=>(a.klaar?1:0)-(b.klaar?1:0)||srtD(a,b)):[];
  $('eTasks').innerHTML=tk.length?'<div class="f"><span class="l">Taken bij deze activiteit</span><div class="list">'+tk.map(t=>'<button type="button" class="it" data-todox="'+esc(t.id)+'"><div><div class="t"'+(t.klaar?' style="text-decoration:line-through;color:var(--muted)"':'')+'>'+esc(t.titel)+'</div><div class="m">'+esc(lnm(t.lijst||''))+(t.wie?' · '+esc(t.wie):'')+'</div></div>'+dlTxt(t)+'</button>').join('')+'</div></div>':'';
- $('eDel').style.visibility=id?'visible':'hidden';armDel($('eDel'),()=>{del('doelen',d.id);$('dDoel').close();toast('Verwijderd')});$('dDoel').showModal()}
+ $('eDel').style.visibility=id&&isDir()?'visible':'hidden';armDel($('eDel'),()=>{del('doelen',d.id);$('dDoel').close();toast('Verwijderd')});$('dDoel').showModal()}
 $('fDoel').onsubmit=e=>{e.preventDefault();const was=cur.status||'gepland',note=$('eL').value.trim();
  const c=saveMerged('doelen',cur,{titel:$('eT').value.trim(),domein:$('eH').value,teamId:$('eTm').value,eigenaar:$('eE').value.trim(),deadline:$('eD').value,ambitie:$('eA').value.trim(),status:eStatus,geborgd:$('eG').checked},n=>{n.soort='jaar';
   if(eStatus==='behaald')n.voortgang=100;if(note||(cur.id&&eStatus!==was))n.log=[...(n.log||[]),{d:TODAY,by:me||'',t:note||'Status: '+ST[eStatus],s:eStatus}];
@@ -578,7 +607,7 @@ function openTeam(id){const t=id?byId('teams',id):{status:'goed'};if(!t)return;c
  const ds=id?jaar().filter(d=>d.teamId===id):[];
  $('tAct').innerHTML=ds.length?'<div class="f"><span class="l">Gekoppelde jaarplanactiviteiten</span><div class="list">'+ds.map(d=>'<button type="button" class="it" data-doelx="'+esc(d.id)+'"><div class="t">'+esc(d.titel)+'</div>'+stB(d.status||'gepland')+'</button>').join('')+'</div></div>':(id?'<p class="sub" style="margin:0">Nog geen jaarplanactiviteiten gekoppeld. Koppel ze vanuit een activiteit in het jaarplan.</p>':'');
  $('groepen').innerHTML=GROEPEN().map(g=>'<option value="'+esc(g)+'">').join('');
- $('tDel').style.visibility=id?'visible':'hidden';armDel($('tDel'),()=>{del('teams',t.id);$('dTeam').close();toast('Verwijderd')});$('dTeam').showModal()}
+ $('tDel').style.visibility=id&&isDir()?'visible':'hidden';armDel($('tDel'),()=>{del('teams',t.id);$('dTeam').close();toast('Verwijderd')});$('dTeam').showModal()}
 $('fTeam').onsubmit=e=>{e.preventDefault();const st=$('tSt').value==='afgerond'?'afgerond':(tAf(cur)?'goed':(cur.status||'goed'));
  const c=saveMerged('teams',cur,{naam:$('tN').value.trim(),groep:$('tG').value.trim(),opdracht:$('tOp').value.trim(),leden:$('tL').value.trim(),voorzitter:$('tV').value.trim(),laatste:$('tO').value,status:st},n=>{const nt=$('tNt').value.trim();if(nt)n.log=[...(n.log||[]),{d:TODAY,by:me||'',t:nt}];if(st!==(cur.status||'goed')&&cur.id&&(st==='afgerond'||tAf(cur)))n.log=[...(n.log||[]),{d:TODAY,by:me||'',t:st==='afgerond'?'Focusgroep afgerond':'Focusgroep weer actief'}]});
  $('dTeam').close();toast(savedMsg(c))};
@@ -591,12 +620,24 @@ function openTodo(id){const t=byId('todos',id);if(!t)return;cur=cl(t);$('oT').va
 $('fTodo').onsubmit=e=>{e.preventDefault();const k=$('oK').checked;
  const c=saveMerged('todos',cur,{titel:$('oT').value.trim(),urgentie:oUrg,ster:oUrg==='hoog',wie:$('oW').value.trim(),deadline:$('oD').value,lijst:$('oLi').value,linkId:$('oLk').value,categorie:$('oC').value,notitie:$('oN').value.trim(),klaar:k,klaarOp:k?(cur.klaarOp||TODAY):''});
  $('dTodo').close();toast(savedMsg(c))};
-$('setBtn').onclick=()=>{$('cP').value=PERS().join(', ');$('cC').value=CVB().join(', ');$('cJ').value=cfg().schooljaar||'';
+$('setBtn').onclick=()=>{$('cWho').hidden=!WHO;$('cWhoT').textContent=WHO?WHO.naam+' ('+WHO.email+')':'';$('cMeF').hidden=!!WHO;$('cDir').hidden=!isDir();$('cSave').hidden=!isDir();$('ledenRow').hidden=!(WHO&&WHO.beheerder);$('cP').value=PERS().join(', ');$('cC').value=CVB().join(', ');$('cJ').value=cfg().schooljaar||'';
  $('cMe').innerHTML='<option value="">Nog niet gekozen</option>'+[...new Set([...PERS(),...CVB()])].map(p=>'<option'+(p===me?' selected':'')+'>'+esc(p)+'</option>').join('');$('dSet').showModal()};
 $('cMe').addEventListener('change',()=>{me=$('cMe').value;try{localStorage.setItem('dp-me',me)}catch(e){}render();toast(me?'Dit apparaat is nu van '+me:'Keuze gewist')});
 $('cSave').onclick=()=>{const c=cl(cfg());c.id='main';const sp=v=>v.split(',').map(x=>x.trim()).filter(Boolean);c.personen=sp($('cP').value);c.cvb=sp($('cC').value);c.schooljaar=$('cJ').value.trim();put('cfg',c);$('dSet').close();toast('Opgeslagen')};
 $('xCopy').onclick=async()=>{const o={};COLS.forEach(c=>o[c]=S[c]);try{await navigator.clipboard.writeText(JSON.stringify(o));toast('Back-up gekopieerd')}catch(e){toast('Kopiëren lukt niet in deze browser')}};
-$('logout').onclick=()=>{try{localStorage.removeItem('duinpieper-code')}catch(e){}location.reload()};
+$('logout').onclick=async()=>{try{if(SESS)await fetch(AUTH+'/logout',{method:'POST',headers:{apikey:SBKEY,Authorization:'Bearer '+SESS.at}})}catch(e){}saveSess(null);try{localStorage.removeItem('duinpieper-code')}catch(e){}location.replace(location.pathname)};
+/* ---------- ledenbeheer (alleen beheerder) ---------- */
+const ROLN={directie:'Directie',cvb:'CvB',ib:'Intern begeleider',orthopedagoog:'Orthopedagoog',medewerker:'Medewerker'};let LEDEN=[];
+async function rLeden(){try{LEDEN=await rpc('dash_members')||[]}catch(e){toast('Ledenlijst kon niet geladen worden');return}
+ $('ledenList').innerHTML=LEDEN.map(l=>'<div class="lrow'+(l.actief?'':' off')+'" data-lid="'+esc(l.email)+'"><div><b>'+esc(l.naam)+'</b>'+(l.beheerder?' <span class="chip">beheerder</span>':'')+'<div class="m">'+esc(l.email)+'</div></div><div class="m">'+esc(ROLN[l.rol]||l.rol)+((l.lijsten||[]).includes('CVB')&&l.rol!=='directie'?' · CvB-lijst':'')+(l.actief?'':' · niet actief')+'</div></div>').join('')||'<div class="empty">Nog niemand gekoppeld.</div>'}
+function lidForm(l){$('fLidT').textContent=l?'Account van '+l.naam+' wijzigen':'Nieuw account koppelen';$('lE').value=l?l.email:'';$('lE').readOnly=!!l;$('lN').value=l?l.naam:'';$('lR').value=l?l.rol:'cvb';$('lC').checked=!!(l&&(l.lijsten||[]).includes('CVB'));$('lA').checked=l?!!l.actief:true;
+ $('lDel').hidden=!l||l.beheerder;$('lR').disabled=!!(l&&l.beheerder);if(l&&!l.beheerder)armDel($('lDel'),async()=>{try{await rpc('dash_member_del',{p_email:l.email});toast(l.naam+' is ontkoppeld');lidForm(null);rLeden()}catch(e){toast('Ontkoppelen mislukt')}});$('lDel').textContent='Ontkoppelen'}
+$('ledenBtn').onclick=()=>{$('dSet').close();lidForm(null);rLeden();$('dLeden').showModal()};
+$('lNew').onclick=()=>lidForm(null);
+$('ledenList').addEventListener('click',e=>{const r=e.target.closest('[data-lid]');if(r)lidForm(LEDEN.find(x=>x.email===r.dataset.lid))});
+$('fLid').onsubmit=async e=>{e.preventDefault();const ex=LEDEN.find(x=>x.email===$('lE').value.trim().toLowerCase());
+ try{await rpc('dash_member_put',{p_email:$('lE').value.trim(),p_naam:$('lN').value.trim(),p_rol:ex&&ex.beheerder?'directie':$('lR').value,p_lijsten:$('lC').checked?['CVB']:[],p_actief:$('lA').checked});toast('Opgeslagen');lidForm(null);rLeden()}
+ catch(err){toast(/ongeldig/.test(String(err))?'Dit e-mailadres klopt niet':/jezelf/.test(String(err))?'Je kunt jezelf niet ontkoppelen':'Opslaan mislukt')}};
 
 /* ---------- start ---------- */
 const BRUIN=['#8b5a2b','#fff'];
@@ -664,12 +705,12 @@ function rOntw(){
  $('perName').textContent=PERIODES[per];
  const g=byId('leerdoelen',per+'-groep')||{};
  $('ldGroep').innerHTML='<div class="gd" data-ld="groep"><div class="m">Groepsdoel directie &amp; CvB</div><div class="t">'+(g.doel?esc(g.doel):'<span style="color:var(--muted)">Nog geen groepsdoel. Klik om in te vullen.</span>')+'</div>'+(g.status?'<span class="dst '+esc(g.status)+'">'+DST[g.status]+'</span>':'')+'</div>';
- $('ldGrid').innerHTML=[...new Set([...PERS(),...CVB()])].map(p=>{const d=byId('leerdoelen',per+'-'+p)||{};
+ $('ldGrid').innerHTML=[...new Set([...PERS(),...CVB()])].filter(p=>isDir()||p===me).map(p=>{const d=byId('leerdoelen',per+'-'+p)||{};
   return'<button class="pd" data-ld="'+esc(p)+'"><b>'+esc(p)+'</b><span class="t">'+(d.doel?esc(d.doel):'<span style="color:var(--muted)">Nog geen leerdoel</span>')+'</span>'+(d.status?'<span class="dst '+esc(d.status)+'">'+DST[d.status]+'</span>':'')+(d.reflectie?'<span class="m">Reflectie ingevuld</span>':'')+'</button>'}).join('')}
 let curSd=null;
 function openSd(id){const d=id?byId('studiedagen',id):{};if(!d)return;curSd=cl(d);$('dSdT').textContent=id?'Studiedag':'Nieuwe studiedag';
  $('sdD').value=d.datum||'';$('sdT').value=d.titel||'';$('sdU').value=d.uitwerking||'';$('sdA').value=d.actiepunten||'';$('sdB').value=d.borging||'';$('sdG').checked=!!d.geborgd;
- $('sdDel').style.visibility=id?'visible':'hidden';armDel($('sdDel'),()=>{del('studiedagen',d.id);$('dSd').close();toast('Verwijderd')});$('dSd').showModal()}
+ $('sdDel').style.visibility=id&&isDir()?'visible':'hidden';armDel($('sdDel'),()=>{del('studiedagen',d.id);$('dSd').close();toast('Verwijderd')});$('dSd').showModal()}
 const sdFields=()=>({datum:$('sdD').value,titel:$('sdT').value.trim(),uitwerking:$('sdU').value.trim(),actiepunten:$('sdA').value.trim(),borging:$('sdB').value.trim(),geborgd:$('sdG').checked});
 $('fSd').onsubmit=e=>{e.preventDefault();const c=saveMerged('studiedagen',curSd,sdFields());$('dSd').close();toast(c?savedMsg(c):'Studiedag opgeslagen')};
 $('sdToTodo').onclick=()=>{if(!curSd.id)curSd.id=uid();const f=sdFields();const ap=String(f.actiepunten).split('\n').map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(Boolean);if(!ap.length)return toast('Schrijf eerst actiepunten, één per regel');
@@ -742,8 +783,15 @@ async function load(){if(pending)return;try{const rows=await rpc('dash_load');co
  catch(e){$('conn').className='conn warn';$('conn').textContent='De gegevens zijn nu niet bereikbaar. Het dashboard probeert het automatisch opnieuw.'}}
 async function start(){$('gate').hidden=true;if(started)return;started=true;await load();setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
 async function tryCode(c){CODE=String(c||'').trim();if(!CODE)return false;try{return(await rpc('dash_check'))===true}catch(e){return false}}
-$('gateForm').onsubmit=async e=>{e.preventDefault();$('gateMsg').textContent='Controleren…';if(await tryCode($('gateCode').value)){try{localStorage.setItem('duinpieper-code',CODE)}catch(_){}$('gateMsg').textContent='';start()}else $('gateMsg').textContent='Deze code klopt niet. Let op hoofdletters.'};
-(async()=>{if(await tryCode(CODE))start();else{$('conn').textContent='';$('gate').hidden=false;$('gateCode').focus()}})();
+$('gateForm').onsubmit=async e=>{e.preventDefault();if(!$('gateCode').value.trim())return;saveSess(null);$('gateMsg').textContent='Controleren…';if(await tryCode($('gateCode').value)){try{localStorage.setItem('duinpieper-code',CODE)}catch(_){}$('gateMsg').textContent='';start()}else $('gateMsg').textContent='Deze code klopt niet. Let op hoofdletters.'};
+function gate(msg,out){$('conn').textContent='';$('gate').hidden=false;$('gateMsg').textContent=msg||'';$('gateOut').hidden=!out}
+$('msLogin').onclick=()=>{location.href=AUTH+'/authorize?provider=azure&scopes=email&redirect_to='+encodeURIComponent(location.origin+location.pathname)};
+$('gateOut').onclick=()=>$('logout').click();
+(async()=>{if(SESS){try{WHO=await rpc('dash_whoami')}catch(e){WHO=null;if(!/^(401|403)/.test(String(e.message))){gate('Het dashboard is nu niet bereikbaar. Probeer het over een paar minuten opnieuw.',true);return}}
+  if(WHO&&WHO.gekoppeld){me=WHO.naam;$('whoTop').textContent=WHO.naam+' · ';render();start();return}
+  if(WHO){const em=WHO.email;WHO=null;gate('Je bent ingelogd als '+(em||'onbekend')+', maar dit account is nog niet gekoppeld. Vraag Sem om je toe te voegen.',true);return}
+  saveSess(null)}
+ WHO=null;if(await tryCode(CODE))start();else gate(AUTHERR)})();
 }
 </script>
 </body>
